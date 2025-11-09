@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚拟手势钢琴</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>虚拟手势钢琴</h1>
+            <p class="subtitle">使用手指控制音高 - 手指越高音调越高</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧：音阶显示 -->
+            <div class="scale-display">
+                <div class="note-label" data-note="B">B</div>
+                <div class="note-label" data-note="A">A</div>
+                <div class="note-label" data-note="G">G</div>
+                <div class="note-label" data-note="F">F</div>
+                <div class="note-label" data-note="E">E</div>
+                <div class="note-label" data-note="D">D</div>
+                <div class="note-label" data-note="C">C</div>
+            </div>
+
+            <!-- 中间：视频和Canvas -->
+            <div class="video-container">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas"></canvas>
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p>正在初始化摄像头和手部识别...</p>
+                </div>
+            </div>
+
+            <!-- 右侧：控制面板 -->
+            <div class="control-panel">
+                <h3>控制面板</h3>
+                <div class="control-group">
+                    <label>当前音符</label>
+                    <div id="current-note" class="current-note">--</div>
+                </div>
+                <div class="control-group">
+                    <label for="volume">音量</label>
+                    <input type="range" id="volume" min="0" max="100" value="70">
+                    <span id="volume-value">70%</span>
+                </div>
+                <div class="control-group">
+                    <label for="octave">八度</label>
+                    <select id="octave">
+                        <option value="3">低音 (3)</option>
+                        <option value="4" selected>中音 (4)</option>
+                        <option value="5">高音 (5)</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <button id="start-btn" class="btn-primary">开始</button>
+                </div>
+                <div class="status">
+                    <p id="status-text">等待开始...</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>提示：将食指上下移动来演奏不同音符</p>
+        </footer>
+    </div>
+
+    <!-- 引入库 -->
+    <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
